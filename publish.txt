@@ -1,0 +1,36 @@
+# ==============================================================
+# publish.conf —— 严格事务发布脚本的全局参数（可选）
+#
+# 用途：覆盖 validate_and_publish_strict.sh 顶部的发布全局默认值。
+# 部署：将本文件复制到 /mnt/sda1/Nas/tv/conf/publish.conf
+#       （与 publish.list、ntfy.conf 同目录）。
+# 说明：
+#   1. 文件不存在时脚本使用内置默认值，本文件不是必需的；
+#   2. 必须为 UTF-8 无 BOM、LF 换行、标准 KEY="value" 形式；
+#      脚本加载时会自动去除 CRLF/BOM，但仍建议统一编码；
+#   3. 本文件只影响链路 A 的发布脚本 validate_and_publish_strict.sh，
+#      不影响 sync_repos.sh 和 download_files.sh；
+#   4. 当前仅支持下列 REPO_SNAPSHOT_* 仓库整仓快照参数。
+# ==============================================================
+
+# 仓库整仓快照开关：
+#   1 / true / yes / on = 启用（默认）
+#   0 / false / no / off = 关闭
+# 每次仓库通过校验、删除保护判定与暂存后，在正式替换前打包当前已发布目录。
+REPO_SNAPSHOT_ENABLED="1"
+
+# 每个仓库保留最近多少份整仓快照，超出后按修改时间自动删除最旧的。
+# 默认 5；仓库体积大或磁盘紧张时可调小（如 3）。
+REPO_SNAPSHOT_KEEP="5"
+
+# 快照根目录。
+# 默认留空（注释）时使用脚本内置值：${BASE_DIR}/backup/repo-snapshots
+# 即 /mnt/sda1/Nas/tv/backup/repo-snapshots。
+# 如需迁移到独立大盘，可取消注释并改成实际绝对路径，例如：
+# REPO_SNAPSHOT_DIR="/mnt/sda1/Nas/tv/backup/repo-snapshots"
+# REPO_SNAPSHOT_DIR="/mnt/sda1/backup/repo-snapshots"
+
+# 快照失败时是否中止本次发布（安全优先）：
+#   1 = 快照创建/校验/改名失败则不替换正式文件，正式目录保持不变（默认）
+#   0 = 仅记录告警并继续发布（磁盘紧张、tar 异常时临时放行，事后应尽快修复）
+REPO_SNAPSHOT_REQUIRED="1"
