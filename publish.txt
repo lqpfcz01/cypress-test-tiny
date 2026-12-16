@@ -10,7 +10,7 @@
 #      脚本加载时会自动去除 CRLF/BOM，但仍建议统一编码；
 #   3. 本文件只影响链路 A 的发布脚本 validate_and_publish_strict.sh，
 #      不影响 sync_repos.sh 和 download_files.sh；
-#   4. 当前仅支持下列 REPO_SNAPSHOT_* 仓库整仓快照参数。
+#   4. 当前仅支持下列 REPO_SNAPSHOT_* 仓库整仓快照参数。defef 
 # ==============================================================
 
 # 仓库整仓快照开关：
